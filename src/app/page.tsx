@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
+import { publishedReels } from "@/data/reels";
+import { ReelCard } from "@/components/Reels/ReelCard";
 
 export default function HomePage() {
   return (
@@ -218,13 +220,32 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* AI, Explained Simply */}
+      <section className="max-w-6xl mx-auto px-4 md:px-8 py-16 border-t border-[var(--border-color)]">
+        <div className="text-center mb-10">
+          <p className="text-xs uppercase tracking-[0.25em] text-[var(--accent-purple)] mb-3">Short visual lessons</p>
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-[var(--text-white)] mb-4">AI, Explained Simply</h2>
+          <p className="text-[var(--text-muted)] max-w-2xl mx-auto leading-relaxed">Agents, evals, tools, and how LLMs work. One clear idea at a time, drawn live on a whiteboard.</p>
+          <div className="flex flex-wrap justify-center gap-3 mt-6">
+            <a href="https://www.instagram.com/ai.simple.reels" target="_blank" rel="noopener noreferrer" className="text-xs text-[var(--text-primary)] bg-[var(--text-primary)]/10 px-3 py-1.5 rounded-full hover:underline">@ai.simple.reels ↗</a>
+            <span className="text-xs text-[var(--accent-pink)] bg-[var(--accent-pink)]/10 px-3 py-1.5 rounded-full">New every day</span>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          {publishedReels.slice(0, 8).map((reel) => <ReelCard key={reel.id} reel={reel} />)}
+        </div>
+        <div className="text-center mt-10">
+          <Link href="/reels" className="inline-block px-8 py-3 bg-[var(--bg-card)] text-[var(--text-white)] font-medium rounded-lg border border-[var(--border-color)] hover:border-[var(--text-primary)] transition-colors">See all reels →</Link>
+        </div>
+      </section>
+
       {/* Explore Section */}
       <section className="max-w-6xl mx-auto px-4 md:px-8 py-16 border-t border-[var(--border-color)]">
         <h2 className="text-2xl font-bold text-[var(--text-white)] mb-8 text-center">
           Explore
         </h2>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
           {/* Profile Card */}
           <Link
             href="/profile"
@@ -274,6 +295,14 @@ export default function HomePage() {
             <span className="text-[var(--accent-orange)] text-sm">
               View Projects →
             </span>
+          </Link>
+
+          {/* Reels Card */}
+          <Link href="/reels" className="group p-6 bg-[var(--bg-card)] rounded-xl border border-[var(--border-color)] hover:border-[var(--text-primary)] transition-all hover:scale-[1.02]">
+            <div className="text-4xl mb-4">🎬</div>
+            <h3 className="text-xl font-semibold text-[var(--text-white)] mb-2 group-hover:text-[var(--text-primary)] transition-colors">Reels</h3>
+            <p className="text-[var(--text-muted)] text-sm mb-4">AI, Explained Simply. One clear idea at a time.</p>
+            <span className="text-[var(--text-primary)] text-sm">Watch →</span>
           </Link>
 
           {/* Blog Card */}
@@ -333,6 +362,8 @@ export default function HomePage() {
             </svg>
             Resume
           </a>
+
+          <a href="https://www.instagram.com/ai.simple.reels" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-[var(--bg-card)] rounded-lg border border-[var(--border-color)] text-[var(--text-muted)] hover:text-[var(--accent-pink)] hover:border-[var(--accent-pink)] transition-colors">Instagram</a>
 
           <Link
             href="/links"
